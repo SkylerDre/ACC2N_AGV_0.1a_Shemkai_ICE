@@ -1,51 +1,56 @@
-ACC2N_AGV_0.1a — AGV Sensor System
+****ACC2N_AGV_0.1a — AGV Sensor System****
 
-Department: ICE / ICT
-Controller: ESP32 DevKit V1
-Programming Language: Arduino C++
-Simulation Platform: Wokwi
+**Department**: ICE / ICT
+**Controller**: ESP32 DevKit V1
+**Programming Language:** Arduino C++
+**Simulation Platform:** Wokwi
 
-1. Project Overview
+---
 
-This project implements and simulates the sensor subsystem of an Automated Guided Vehicle (AGV) using an ESP32 microcontroller.
+**1. Project Overview**
 
-The system integrates ultrasonic distance measurement, six wheel encoder inputs and two load-cell interfaces through HX711 amplifier modules.
+This project focuses on the design and simulation of the sensor subsystem of an Automated Guided Vehicle (AGV).
 
-2. System Components
+The system uses an ESP32 microcontroller to acquire and process data from multiple sensor interfaces.
+
+**The implementation integrates:**
+
+- Two ultrasonic distance sensors.
+- Six independent wheel encoder inputs.
+- Two load-cell interfaces using HX711 modules.
+
+**2. System Components**
 
 - ESP32 DevKit V1
 - 2 × HC-SR04 ultrasonic sensors
 - 6 × rotary encoder inputs
-- 2 × HX711 load-cell amplifier modules
-- Wokwi simulation environment
+- 2 × HX711 modules
+- Load-cell elements
 
-3. System Functions
+**3. Key Functions**
 
-- Front and rear obstacle-distance measurement.
-- Independent pulse counting across six wheel encoder channels.
+- Front and rear distance measurement.
+- Independent wheel pulse counting.
 - Wheel RPM calculation.
-- Dual load-cell raw data acquisition.
+- Dual load-cell data acquisition.
 - JSON-formatted sensor telemetry.
 - 50 Hz encoder sampling.
 - 5 Hz telemetry output.
 
-4. Simulation and Testing
+**4. Implementation**
 
-The complete sensor subsystem was integrated and tested in Wokwi. The Serial Monitor displays the sensor readings and JSON telemetry.
+The system was programmed in Arduino C++ and simulated using Wokwi. Individual sensor interfaces were tested before integration into one controller program.
 
-5. Important Implementation Notes
+**5. Project Evidence**
 
-- The encoder simulation uses a provisional 20 pulses-per-revolution assumption.
-- Load-cell outputs are raw readings and have not yet been calibrated into kilograms.
-- Wokwi rotary encoders simulate pulse inputs; they are not physical wheel-mounted Hall sensors.
-- Ultrasonic sensors were used as the approved alternative to the specified LIDAR sensors.
+Circuit design, simulation screenshots and demonstration recording are included in this repository.
 
-6. Project Files
+**6. Limitations**
 
-- "src/AGV_Sensor_System.ino" — Main ESP32 Arduino source code.
-- "screenshots/" — Circuit and simulation evidence.
-- "video/" — Demonstration recording or video link.
+- Encoder pulses per revolution use a provisional value of 20.
+- Load-cell readings are raw and have not yet been calibrated into kilograms.
+- The project is a simulation of the sensor subsystem, not a complete physical AGV.
 
-7. Conclusion
+**7. Conclusion**
 
-The project demonstrates an integrated ESP32-based AGV sensor subsystem capable of acquiring multiple sensor inputs and transmitting structured telemetry for further AGV control-system development.
+The project demonstrates the integration of multiple AGV sensor interfaces using an ESP32 and provides a foundation for future development of the vehicle's navigation and control systems.
